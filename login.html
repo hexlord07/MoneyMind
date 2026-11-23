@@ -1,0 +1,215 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyMind Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0fdf4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 850px;
+    min-height: 500px;
+    background: white;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+.left {
+    width: 50%;
+    background: linear-gradient(135deg,#166534,#14532d);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    text-align: center;
+}
+
+.left h1 {
+    font-size: 38px;
+    color: #16a34a;
+    margin-bottom: 20px;
+}
+
+.left p {
+    line-height: 1.7;
+    color: #d1d5db;
+}
+
+.right {
+    width: 50%;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 {
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #16a34a;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background: #16a34a;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.login-btn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.google-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.google-btn:hover {
+    background: #f3f4f6;
+}
+
+.google-icon {
+    color: #4285F4;
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 22px;
+    color: gray;
+    font-size: 14px;
+}
+
+.signup a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .left {
+        min-height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>MoneyMind</h1>
+        <h2>Manage Your Money Smartly!</h2>
+        <br>
+        <p>
+            Track your income, control your expenses
+            and manage your monthly budget easily.
+            Start your financial journey with MoneyMind.
+        </p>
+    </div>
+
+    <div class="right">
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <form onsubmit="login(event)">
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+
+            <input type="password" id="password"
+            placeholder="Enter your password" required>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <button type="button" class="google-btn" id="googleLoginBtn">
+    <span class="google-icon">G</span>
+    Continue with Google
+</button>    
+        <p class="signup">
+            Don't have an account?
+            <a href="#">Sign Up</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    alert("Login demo successful!");
+    // Real authentication will be connected later.
+}
+
+</script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+

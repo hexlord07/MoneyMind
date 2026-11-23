@@ -1,0 +1,407 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | MoneyMind</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0fdf4;
+    color: #17233c;
+}
+
+header {
+    background: #166534;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #16a34a;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #16a34a;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.tag {
+    color: #15803d;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #16a34a;
+}
+
+.hero p, .description {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto 70px;
+    padding: 0 20px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 30px;
+}
+
+.info, .form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.info h2, .form-box h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.description {
+    margin-bottom: 20px;
+}
+
+.feature {
+    display: flex;
+    gap: 15px;
+    margin: 24px 0;
+}
+
+.feature-icon {
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.note {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #16a34a;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+button {
+    background: #16a34a;
+    color: #17233c;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+    width: 100%;
+}
+
+button:hover {
+    background: #15803d;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    background: #166534;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer span {
+    color: #16a34a;
+}
+
+footer p {
+    margin: 7px;
+    font-size: 14px;
+}
+
+@media(max-width: 750px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MoneyMind</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html">Dashboard</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Login / Sign Up</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">WE WELCOME YOUR FEEDBACK</div>
+
+    <h1>Contact <span>MoneyMind</span></h1>
+
+    <p>
+        Have a question, suggestion or complaint about MoneyMind?
+        <br>
+        Send us your message using the form below.
+    </p>
+</section>
+
+<div class="container">
+    <div class="content">
+
+        <div class="info">
+            <h2>Let's Connect!</h2>
+
+            <p class="description">
+                Your feedback can help us improve the
+                MoneyMind experience and make money
+                management easier for everyone.
+            </p>
+
+            <div class="feature">
+                <div class="feature-icon">?</div>
+                <div>
+                    <h3>Ask a Question</h3>
+                    <p>Share your questions about using MoneyMind.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">?</div>
+                <div>
+                    <h3>Submit a Complaint</h3>
+                    <p>Report incorrect information or a website issue.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">?</div>
+                <div>
+                    <h3>Give Feedback</h3>
+                    <p>Tell us about your experience and suggest improvements.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">?</div>
+                <div>
+                    <h3>Suggest a Feature</h3>
+                    <p>Share ideas for new MoneyMind features.</p>
+                </div>
+            </div>
+
+            <div class="note">
+                MoneyMind is a personal finance management
+                project. Your feedback helps us improve this project.
+            </div>
+        </div>
+
+        <div class="form-box">
+            <h2>Send Us a Message</h2>
+
+            <p class="description">
+                Fields marked * are required.
+            </p>
+
+            <form id="contactForm">
+
+                <label>Full Name *</label>
+                <input type="text" name="name"
+                placeholder="Enter your full name" required>
+
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                placeholder="Enter your email address" required>
+
+                <label>Message Type *</label>
+                <select name="message_type" required>
+                    <option value="">Select a category</option>
+                    <option>Ask a Question</option>
+                    <option>Submit a Complaint</option>
+                    <option>Give Feedback</option>
+                    <option>Suggest a Feature</option>
+                    <option>Report a Problem</option>
+                    <option>Contact Support</option>
+                </select>
+
+                <label>Subject *</label>
+                <input type="text" name="subject"
+                placeholder="Enter message subject" required>
+
+                <label>Your Message *</label>
+                <textarea name="message"
+                placeholder="Write your message here..."
+                required></textarea>
+
+                <button type="submit" id="submitBtn">Submit Message</button>
+
+                <div id="message" role="status"></div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <h2><span>MoneyMind</span></h2>
+    <p>Manage Your Money Smartly!</p>
+    <p>&copy; 2026 MoneyMind. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+    publicKey: "DL0BOZ3Ovb8-8VGQp"
+});
+
+document.getElementById("contactForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const status = document.getElementById("message");
+    const button = document.getElementById("submitBtn");
+
+    status.textContent = "Sending your message...";
+    button.disabled = true;
+
+    try {
+        await emailjs.sendForm(
+            "service_vbaikdx",
+            "template_6vj2uxn",
+            this
+        );
+
+        status.textContent =
+        "Your message has been sent successfully!";
+
+        this.reset();
+
+    } catch (error) {
+        console.error("EmailJS Error:", error);
+
+        status.textContent =
+        "Message could not be sent. Please try again.";
+    }
+
+    button.disabled = false;
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+

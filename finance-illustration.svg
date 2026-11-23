@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340">
+  <circle cx="260" cy="170" r="145" fill="#dcfce7"/>
+  <rect x="185" y="35" width="150" height="245" rx="22" fill="#14532d"/>
+  <rect x="194" y="45" width="132" height="220" rx="15" fill="#ffffff"/>
+  <rect x="208" y="65" width="105" height="12" rx="6" fill="#dcfce7"/>
+  <path d="M215 205 L245 165 L270 180 L300 115" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 115 L300 115 L300 133" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>
+  <rect x="35" y="175" width="190" height="105" rx="18" fill="#15803d"/>
+  <path d="M35 200 Q35 175 60 175 H200 Q225 175 225 200 V260 Q225 280 205 280 H55 Q35 280 35 260Z" fill="#16a34a"/>
+  <rect x="165" y="210" width="75" height="48" rx="12" fill="#dcfce7"/>
+  <circle cx="188" cy="234" r="7" fill="#15803d"/>
+  <circle cx="100" cy="140" r="35" fill="#facc15"/>
+  <text x="100" y="153" text-anchor="middle" font-size="38" font-weight="bold" fill="#14532d">&#8377;</text>
+  <ellipse cx="110" cy="300" rx="65" ry="13" fill="#86efac"/>
+  <ellipse cx="380" cy="290" rx="65" ry="13" fill="#86efac"/>
+  <circle cx="390" cy="90" r="35" fill="#facc15"/>
+  <text x="390" y="103" text-anchor="middle" font-size="36" font-weight="bold" fill="#14532d">&#8377;</text>
+  <rect x="350" y="175" width="105" height="105" rx="15" fill="#bbf7d0"/>
+  <rect x="365" y="220" width="15" height="40" rx="5" fill="#16a34a"/>
+  <rect x="390" y="200" width="15" height="60" rx="5" fill="#15803d"/>
+  <rect x="415" y="185" width="15" height="75" rx="5" fill="#22c55e"/>
+</svg>
