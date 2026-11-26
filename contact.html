@@ -359,7 +359,11 @@ footer p {
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-<script>
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 emailjs.init({
     publicKey: "DL0BOZ3Ovb8-8VGQp"
 });
@@ -372,34 +376,77 @@ document.getElementById("contactForm")
     const status = document.getElementById("message");
     const button = document.getElementById("submitBtn");
 
-    status.textContent = "Sending your message...";
     button.disabled = true;
+    status.textContent = "Saving your message...";
+
+    let saved = false;
 
     try {
-        await emailjs.sendForm(
-            "service_vbaikdx",
-            "template_6vj2uxn",
-            this
-        );
+        let user = auth.currentUser;
 
-        status.textContent =
-        "Your message has been sent successfully!";
+        if (!user) {
+            user = await new Promise(resolve => {
+                const unsubscribe = onAuthStateChanged(auth, currentUser => {
+                    unsubscribe();
+                    resolve(currentUser);
+                });
+            });
+        }
 
-        this.reset();
+        if (!user) {
+            status.textContent = "Please login before submitting your message.";
+            return;
+        }
+
+        const form = this;
+
+        await addDoc(collection(db, "complaints"), {
+            userId: user.uid,
+            userName: form.elements["name"].value.trim(),
+            userEmail: form.elements["email"].value.trim(),
+            messageType: form.elements["message_type"].value,
+            subject: form.elements["subject"].value.trim(),
+            message: form.elements["message"].value.trim(),
+            status: "New",
+            createdAt: serverTimestamp()
+        });
+
+        saved = true;
+
+        try {
+            await emailjs.sendForm(
+                "service_vbaikdx",
+                "template_6vj2uxn",
+                form
+            );
+
+            status.textContent =
+                "Message saved and email notification sent successfully!";
+
+        } catch (emailError) {
+            console.error("EmailJS Error:", emailError);
+
+            status.textContent =
+                "Message saved successfully, but email notification failed.";
+        }
+
+        form.reset();
 
     } catch (error) {
-        console.error("EmailJS Error:", error);
+        console.error("Message submission error:", error);
 
-        status.textContent =
-        "Message could not be sent. Please try again.";
+        status.textContent = saved
+            ? "Message saved, but another operation failed."
+            : "Message could not be saved. Please login and try again.";
+    } finally {
+        button.disabled = false;
     }
-
-    button.disabled = false;
 });
 </script>
 
 </body>
 </html>
+
 
 
 

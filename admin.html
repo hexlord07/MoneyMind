@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMind | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+            <h2>Money<span>Mind</span></h2>
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="#overview" class="active">Dashboard</a>
+                <a href="#users">Users</a>
+                <a href="#transactions">Transactions</a>
+                
+                <a href="#messages">All Messages</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage your MoneyMind platform</p>
+                </div>
+                <div class="admin-profile">
+                    <span id="adminName">Loading admin...</span><br><small id="adminEmail"></small>
+                </div>
+            </header>
+
+            <section id="overview">
+                <h2>Overview</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Total Users</p>
+                        <h3 id="totalUsers">Loading...</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Transactions</p>
+                        <h3 id="totalTransactions">Loading...</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Messages</p>
+                        <h3 id="totalMessages">Loading...</h3>
+                    </div>
+
+
+                </div>
+            </section>
+
+            <section id="users" class="admin-section">
+                <h2>Registered Users</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr><td colspan="3">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="transactions" class="admin-section">
+                <h2>Transactions</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>User ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="4">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+
+
+            <section id="messages" class="admin-section">
+                <h2>All Messages</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>User Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Full Message</th>
+                                <th>Submission Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTable">
+                            <tr><td colspan="7">Loading messages...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
+
+
+
+
+
