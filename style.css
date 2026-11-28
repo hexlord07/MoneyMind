@@ -1675,3 +1675,324 @@ nav a:hover {
     height: 200px;
 }
 
+
+/* ===== MONEY MIND INVESTMENT TRACKER ===== */
+
+.investment-section {
+    margin: 35px 0;
+    padding: 35px 25px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 16px;
+}
+
+.investment-section > h2 {
+    text-align: center;
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+.investment-section > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.investment-form {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(22, 101, 52, 0.08);
+}
+
+.investment-form h3 {
+    color: #166534;
+    margin-bottom: 18px;
+}
+
+.investment-form input,
+.investment-form select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #d1e7d8;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.investment-form input:focus,
+.investment-form select:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.investment-form button {
+    width: 100%;
+    padding: 13px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.investment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.investment-summary > div {
+    padding: 22px 15px;
+    background: white;
+    border: 1px solid #dcfce7;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(22, 101, 52, 0.06);
+}
+
+.investment-summary span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.investment-summary h3 {
+    color: #166534;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.investment-section .table-container {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.investment-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.investment-section th {
+    background: #166534;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.investment-section td {
+    padding: 13px;
+    border-bottom: 1px solid #e5eee8;
+}
+
+.investment-section tbody tr:hover {
+    background: #f0fdf4;
+}
+
+.investment-section td button {
+    padding: 8px 13px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .investment-section {
+        padding: 22px 12px;
+    }
+
+    .investment-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .investment-form {
+        padding: 18px;
+    }
+}
+
+/* ===== END INVESTMENT TRACKER ===== */
+
+
+/* ===== FINANCIAL LEARNING AND CHALLENGES ===== */
+
+.learning-section {
+    margin: 35px 0;
+    padding: 35px 25px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 16px;
+}
+
+.learning-section > h2 {
+    text-align: center;
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+.learning-section > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.learning-card,
+.challenge-card,
+.achievement-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid #dcfce7;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(22, 101, 52, 0.06);
+}
+
+.learning-card h3,
+.challenge-card h3,
+.achievement-card h3 {
+    color: #166534;
+    margin-bottom: 16px;
+}
+
+.learning-card li {
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.lesson-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e5eee8;
+}
+
+.lesson-item:last-child {
+    border-bottom: none;
+}
+
+.lesson-item h4 {
+    color: #15803d;
+    margin-bottom: 6px;
+}
+
+.lesson-item p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.challenge-card,
+.achievement-card {
+    margin-top: 24px;
+}
+
+.challenge-card label {
+    display: block;
+    color: #166534;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.challenge-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1e7d8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.challenge-card button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.challenge-progress {
+    margin-top: 22px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 13px;
+    background: #dcfce7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#savingProgressBar {
+    width: 0%;
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#savingProgressText {
+    color: #166534;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+#achievementBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.achievement-badge {
+    display: inline-block;
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.achievement-badge.locked {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.achievement-badge.unlocked {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+@media (max-width: 650px) {
+    .learning-section {
+        padding: 22px 12px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-card,
+    .challenge-card,
+    .achievement-card {
+        padding: 18px;
+    }
+}
+
+/* ===== END FINANCIAL LEARNING ===== */
+

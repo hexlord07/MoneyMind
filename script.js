@@ -353,3 +353,258 @@ function updateReports() {
 
 
 
+
+// ===== MONEY MIND INVESTMENT TRACKER =====
+
+const MM_INVESTMENT_KEY = "moneyMindInvestments";
+let mmInvestments = [];
+
+function loadInvestments() {
+    try {
+        const saved = localStorage.getItem(MM_INVESTMENT_KEY);
+        mmInvestments = saved ? JSON.parse(saved) : [];
+
+        if (!Array.isArray(mmInvestments)) {
+            mmInvestments = [];
+        }
+    } catch (error) {
+        mmInvestments = [];
+    }
+
+    renderInvestments();
+}
+
+function saveInvestments() {
+    localStorage.setItem(
+        MM_INVESTMENT_KEY,
+        JSON.stringify(mmInvestments)
+    );
+}
+
+function addInvestment() {
+    const name = document.getElementById("investmentName").value.trim();
+    const category = document.getElementById("investmentCategory").value;
+    const invested = Number(document.getElementById("investedAmount").value);
+    const current = Number(document.getElementById("currentValue").value);
+
+    if (!name || !category ||
+        !Number.isFinite(invested) || invested <= 0 ||
+        !Number.isFinite(current) || current < 0) {
+        alert("Please enter valid investment details!");
+        return;
+    }
+
+    mmInvestments.push({
+        name: name,
+        category: category,
+        invested: invested,
+        current: current,
+        date: new Date().toISOString()
+    });
+
+    saveInvestments();
+
+    document.getElementById("investmentName").value = "";
+    document.getElementById("investmentCategory").value = "";
+    document.getElementById("investedAmount").value = "";
+    document.getElementById("currentValue").value = "";
+
+    renderInvestments();
+    alert("Investment added successfully!");
+}
+
+function renderInvestments() {
+    const list = document.getElementById("investmentList");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    let totalInvested = 0;
+    let totalCurrent = 0;
+
+    mmInvestments.forEach(function(item, index) {
+        const profitLoss = item.current - item.invested;
+
+        totalInvested += item.invested;
+        totalCurrent += item.current;
+
+        const row = document.createElement("tr");
+
+        const values = [
+            item.name,
+            item.category,
+            rupee + item.invested.toLocaleString("en-IN"),
+            rupee + item.current.toLocaleString("en-IN"),
+            (profitLoss >= 0 ? "+" : "") +
+                rupee + profitLoss.toLocaleString("en-IN")
+        ];
+
+        values.forEach(function(value, cellIndex) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+
+            if (cellIndex === 4) {
+                cell.style.color = profitLoss >= 0 ? "green" : "red";
+            }
+
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.type = "button";
+
+        deleteButton.onclick = function() {
+            if (confirm("Delete this investment?")) {
+                mmInvestments.splice(index, 1);
+                saveInvestments();
+                renderInvestments();
+            }
+        };
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+        list.appendChild(row);
+    });
+
+    const totalProfitLoss = totalCurrent - totalInvested;
+
+    document.getElementById("totalInvested").textContent =
+        rupee + totalInvested.toLocaleString("en-IN");
+
+    document.getElementById("totalCurrentValue").textContent =
+        rupee + totalCurrent.toLocaleString("en-IN");
+
+    const profitElement = document.getElementById("totalProfitLoss");
+
+    profitElement.textContent =
+        (totalProfitLoss >= 0 ? "+" : "") +
+        rupee + totalProfitLoss.toLocaleString("en-IN");
+
+    profitElement.style.color =
+        totalProfitLoss >= 0 ? "green" : "red";
+}
+
+// Load saved investment records
+loadInvestments();
+
+// ===== END INVESTMENT TRACKER =====
+
+
+// ===== MONEY MIND SAVING CHALLENGE =====
+
+const MM_SAVING_CHALLENGE_KEY = "moneyMindSavingChallenge";
+
+function updateSavingChallenge() {
+    const goal = Number(document.getElementById("savingGoal").value);
+    const saved = Number(document.getElementById("savedAmount").value);
+
+    if (!Number.isFinite(goal) || goal <= 0 ||
+        !Number.isFinite(saved) || saved < 0) {
+        alert("Please enter a valid saving goal and saved amount.");
+        return;
+    }
+
+    const challenge = {
+        goal: goal,
+        saved: saved
+    };
+
+    localStorage.setItem(
+        MM_SAVING_CHALLENGE_KEY,
+        JSON.stringify(challenge)
+    );
+
+    renderSavingChallenge();
+}
+
+function renderSavingChallenge() {
+    const goalInput = document.getElementById("savingGoal");
+    const savedInput = document.getElementById("savedAmount");
+    const progressBar = document.getElementById("savingProgressBar");
+    const progressText = document.getElementById("savingProgressText");
+
+    if (!goalInput || !savedInput || !progressBar || !progressText) {
+        return;
+    }
+
+    let challenge = null;
+
+    try {
+        challenge = JSON.parse(
+            localStorage.getItem(MM_SAVING_CHALLENGE_KEY)
+        );
+    } catch (error) {
+        challenge = null;
+    }
+
+    if (!challenge ||
+        !Number.isFinite(challenge.goal) || challenge.goal <= 0 ||
+        !Number.isFinite(challenge.saved) || challenge.saved < 0) {
+        progressBar.style.width = "0%";
+        progressText.textContent = "Set your saving goal to begin!";
+        renderAchievementBadges(0);
+        return;
+    }
+
+    goalInput.value = challenge.goal;
+    savedInput.value = challenge.saved;
+
+    const percentage = (challenge.saved / challenge.goal) * 100;
+    const displayPercentage = Math.round(percentage);
+    const barPercentage = Math.min(percentage, 100);
+
+    progressBar.style.width = barPercentage + "%";
+
+    progressText.textContent =
+        "Saved ₹" + challenge.saved.toLocaleString("en-IN") +
+        " out of ₹" + challenge.goal.toLocaleString("en-IN") +
+        " (" + displayPercentage + "% completed)";
+
+    renderAchievementBadges(percentage);
+}
+
+function renderAchievementBadges(percentage) {
+    const badgeContainer = document.getElementById("achievementBadges");
+
+    if (!badgeContainer) return;
+
+    const badges = [
+        {
+            name: "🌱 Beginner Saver",
+            unlocked: percentage >= 50
+        },
+        {
+            name: "⭐ Smart Saver",
+            unlocked: percentage >= 100
+        },
+        {
+            name: "🏆 Saving Champion",
+            unlocked: percentage >= 150
+        }
+    ];
+
+    badgeContainer.innerHTML = "";
+
+    badges.forEach(function(badge) {
+        const span = document.createElement("span");
+
+        span.className = badge.unlocked
+            ? "achievement-badge unlocked"
+            : "achievement-badge locked";
+
+        span.textContent = badge.name +
+            (badge.unlocked ? " ✓" : " 🔒");
+
+        badgeContainer.appendChild(span);
+    });
+}
+
+// Restore saved challenge when page opens
+renderSavingChallenge();
+
+// ===== END MONEY MIND SAVING CHALLENGE =====
+
