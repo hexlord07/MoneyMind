@@ -1996,3 +1996,122 @@ nav a:hover {
 
 /* ===== END FINANCIAL LEARNING ===== */
 
+
+/* ===== MONEY MIND BILL REMINDER DESIGN ===== */
+
+.bill-reminder-section {
+    margin: 35px 0;
+    padding: 30px;
+    background: #f0f9f1;
+    border-radius: 18px;
+}
+
+.bill-reminder-section h2 {
+    color: #247a45;
+    margin-bottom: 10px;
+}
+
+.bill-reminder-box {
+    margin-top: 22px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #d5ead9;
+    border-radius: 15px;
+}
+
+.bill-form {
+    display: grid;
+    gap: 13px;
+    margin: 20px 0;
+}
+
+.bill-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c9dfce;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.bill-form button,
+.bill-card button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2e8b50;
+    color: white;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.bill-form button:hover,
+.bill-card button:hover {
+    background: #216b3b;
+}
+
+.bill-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.bill-summary > div {
+    padding: 18px;
+    background: #e3f4e7;
+    border-radius: 12px;
+}
+
+.bill-summary span {
+    color: #39754b;
+}
+
+.bill-summary h3 {
+    color: #247a45;
+    margin-top: 8px;
+}
+
+.bill-card {
+    margin: 14px 0;
+    padding: 18px;
+    border: 1px solid #d5ead9;
+    border-left: 5px solid #2e8b50;
+    border-radius: 12px;
+    background: #fbfffc;
+}
+
+.bill-card h4 {
+    color: #247a45;
+    margin-bottom: 10px;
+}
+
+.bill-paid {
+    color: #218838;
+    font-weight: bold;
+}
+
+.bill-pending {
+    color: #b7791f;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .bill-reminder-section {
+        padding: 16px;
+    }
+
+    .bill-reminder-box {
+        padding: 15px;
+    }
+
+    .bill-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-card button {
+        margin: 5px 2px;
+    }
+}
+
+/* ===== END BILL REMINDER DESIGN ===== */
+

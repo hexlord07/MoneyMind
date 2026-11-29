@@ -24,6 +24,7 @@
     <a href="#transaction-history" onclick="filterTransactions('income') ">Income</a>
     <a href="#transaction-history" onclick="filterTransactions('expense') ">Expenses</a>
     <a href="#budget">Budget</a>
+    <a href="#bill-reminder">Bill Reminder</a>
     <a href="#reports">Reports</a>
 
     <a href="contact.html">Contact Us</a>
@@ -245,6 +246,38 @@
 </section>
 
 
+<section class="bill-reminder-section" id="bill-reminder">
+    <h2>Bill Reminder</h2>
+    <p>Manage your upcoming bills and payment due dates.</p>
+
+    <div class="bill-reminder-box">
+        <h3>Add New Bill</h3>
+
+        <div class="bill-form">
+            <input type="text" id="billName" placeholder="Enter bill name">
+            <input type="number" id="billAmount" placeholder="Enter bill amount (₹)" min="1" step="0.01">
+            <label for="billDueDate">Payment Due Date</label>
+            <input type="date" id="billDueDate">
+            <button type="button" onclick="addBill()">Add Bill</button>
+        </div>
+
+        <div class="bill-summary">
+            <div>
+                <span>Total Bills</span>
+                <h3 id="totalBills">0</h3>
+            </div>
+            <div>
+                <span>Pending Amount</span>
+                <h3 id="pendingBillAmount">₹0</h3>
+            </div>
+        </div>
+
+        <h3>My Bills</h3>
+        <div id="billList">
+            <p>No bills added yet.</p>
+        </div>
+    </div>
+</section>
 <section class="investment-section" id="investments">
     <h2>Investment Tracker</h2>
     <p>Track your investments and monitor your profit or loss.</p>
@@ -406,6 +439,7 @@
             <a href="#transaction-history" onclick="filterTransactions('income') ">Income</a>
             <a href="#transaction-history" onclick="filterTransactions('expense') ">Expenses</a>
             <a href="#budget">Budget</a>
+    <a href="#bill-reminder">Bill Reminder</a>
             <a href="#reports">Reports</a>
         </div>
 
@@ -439,6 +473,8 @@
 
 </body>
 </html>
+
+
 
 
 
