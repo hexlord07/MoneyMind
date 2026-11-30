@@ -2508,3 +2508,10 @@ body.mm-page-learning #dashboard > .learning-section {
     }
 }
 /* ===== END MONEY MIND FEATURE DIRECTORY ===== */
+
+/* FIX: Show Transaction History on Income & Expenses page */
+body.mm-page-transactions #dashboard > .history {
+    display: block !important;
+    visibility: visible !important;
+}
+
