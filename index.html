@@ -9,7 +9,6 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 
 <body class="mm-home-page">
@@ -50,9 +49,9 @@
     <div class="home-visual">
         <div class="home-visual-top">
             <span>MY FINANCIAL SPACE</span>
-            <span class="home-live-dot">● Active</span>
+            <span class="home-live-dot">â— Active</span>
         </div>
-        <div class="home-character-stage"><model-viewer src="assets/money-mind-girl.glb" alt="3D animated woman character for MoneyMind" autoplay animation-name="Idle" animation-crossfade-duration="500" camera-orbit="0deg 75deg 2.8m" camera-target="0m 0.85m 0m" field-of-view="30deg" shadow-intensity="0.7" exposure="1" interaction-prompt="none" disable-zoom></model-viewer></div>
+        <img src="finance-illustration.svg" alt="MoneyMind Finance Illustration" class="finance-illustration">
         <h3>Manage Money Smartly</h3>
         <p>Your personal finance companion</p>
         <div class="home-stat">
@@ -67,7 +66,6 @@
             <span>&#127919; Budget</span>
             <strong>Plan Your Goals</strong>
         </div>
-        <p class="mm-model-credit">3D character: Woman in Summer Dress by <a href="https://vinish.dev/free-3d-models/casual-people" target="_blank" rel="noopener noreferrer">vinish.dev</a> · CC BY 4.0</p>
         <div class="home-visual-footer">TRACK. PLAN. GROW.</div>
     </div>
 </section>
@@ -81,45 +79,45 @@
 
     <div class="mm-feature-grid">
         <a class="mm-feature-card" href="transactions.html">
-            <span class="mm-feature-icon">💳</span>
+            <span class="mm-feature-icon">ðŸ’³</span>
             <h3>Income & Expense Tracking</h3>
             <p>Add income, expenses and manage transaction history.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
 
         <a class="mm-feature-card" href="budget.html">
-            <span class="mm-feature-icon">🎯</span>
+            <span class="mm-feature-icon">ðŸŽ¯</span>
             <h3>Smart Budget Planning</h3>
             <p>Set your monthly budget and monitor spending.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
 
         <a class="mm-feature-card" href="bill-reminder.html">
-            <span class="mm-feature-icon">🔔</span>
+            <span class="mm-feature-icon">ðŸ””</span>
             <h3>Bill Reminder</h3>
             <p>Manage bills, due dates and payment status.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
 
         <a class="mm-feature-card" href="reports.html">
-            <span class="mm-feature-icon">📊</span>
+            <span class="mm-feature-icon">ðŸ“Š</span>
             <h3>Financial Reports</h3>
             <p>View your income, expenses and financial progress.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
 
         <a class="mm-feature-card" href="investments.html">
-            <span class="mm-feature-icon">📈</span>
+            <span class="mm-feature-icon">ðŸ“ˆ</span>
             <h3>Investment Tracker</h3>
             <p>Record investments and monitor their progress.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
 
         <a class="mm-feature-card" href="learning.html">
-            <span class="mm-feature-icon">📚</span>
+            <span class="mm-feature-icon">ðŸ“š</span>
             <h3>Financial Learning</h3>
             <p>Explore financial lessons and saving challenges.</p>
-            <strong>Open Feature →</strong>
+            <strong>Open Feature â†’</strong>
         </a>
     </div>
 </section>
@@ -278,7 +276,7 @@
 
         <div class="bill-form">
             <input type="text" id="billName" placeholder="Enter bill name">
-            <input type="number" id="billAmount" placeholder="Enter bill amount (₹)" min="1" step="0.01">
+            <input type="number" id="billAmount" placeholder="Enter bill amount (â‚¹)" min="1" step="0.01">
             <label for="billDueDate">Payment Due Date</label>
             <input type="date" id="billDueDate">
             <button type="button" onclick="addBill()">Add Bill</button>
@@ -291,7 +289,7 @@
             </div>
             <div>
                 <span>Pending Amount</span>
-                <h3 id="pendingBillAmount">₹0</h3>
+                <h3 id="pendingBillAmount">â‚¹0</h3>
             </div>
         </div>
 
@@ -319,10 +317,10 @@
         </select>
 
         <input type="number" id="investedAmount"
-            placeholder="Invested Amount (₹)" min="0.01" step="0.01">
+            placeholder="Invested Amount (â‚¹)" min="0.01" step="0.01">
 
         <input type="number" id="currentValue"
-            placeholder="Current Value (₹)" min="0" step="0.01">
+            placeholder="Current Value (â‚¹)" min="0" step="0.01">
 
         <button type="button" onclick="addInvestment()">
             Add Investment
@@ -332,15 +330,15 @@
     <div class="investment-summary">
         <div>
             <span>Total Invested</span>
-            <h3 id="totalInvested">₹0</h3>
+            <h3 id="totalInvested">â‚¹0</h3>
         </div>
         <div>
             <span>Current Value</span>
-            <h3 id="totalCurrentValue">₹0</h3>
+            <h3 id="totalCurrentValue">â‚¹0</h3>
         </div>
         <div>
             <span>Total Profit / Loss</span>
-            <h3 id="totalProfitLoss">₹0</h3>
+            <h3 id="totalProfitLoss">â‚¹0</h3>
         </div>
     </div>
 
@@ -371,7 +369,7 @@
     <div class="learning-grid">
 
         <div class="learning-card">
-            <h3>💡 Smart Saving Tips</h3>
+            <h3>ðŸ’¡ Smart Saving Tips</h3>
             <ul>
                 <li>Prepare a monthly budget before spending.</li>
                 <li>Save a portion of your income regularly.</li>
@@ -382,7 +380,7 @@
         </div>
 
         <div class="learning-card">
-            <h3>📚 Financial Literacy</h3>
+            <h3>ðŸ“š Financial Literacy</h3>
 
             <div class="lesson-item">
                 <h4>1. Budgeting</h4>
@@ -408,14 +406,14 @@
     </div>
 
     <div class="challenge-card">
-        <h3>🎯 Monthly Saving Challenge</h3>
+        <h3>ðŸŽ¯ Monthly Saving Challenge</h3>
         <p>Set a monthly saving target and track your progress.</p>
 
-        <label for="savingGoal">Your Monthly Saving Goal (₹)</label>
+        <label for="savingGoal">Your Monthly Saving Goal (â‚¹)</label>
         <input type="number" id="savingGoal" min="1"
             placeholder="Enter your saving goal">
 
-        <label for="savedAmount">Amount Saved So Far (₹)</label>
+        <label for="savedAmount">Amount Saved So Far (â‚¹)</label>
         <input type="number" id="savedAmount" min="0"
             placeholder="Enter amount saved">
 
@@ -432,13 +430,13 @@
     </div>
 
     <div class="achievement-card">
-        <h3>🏆 Achievement Badges</h3>
+        <h3>ðŸ† Achievement Badges</h3>
         <p>Earn badges by completing your saving goals.</p>
 
         <div id="achievementBadges">
-            <span class="achievement-badge locked">🌱 Beginner Saver</span>
-            <span class="achievement-badge locked">⭐ Smart Saver</span>
-            <span class="achievement-badge locked">🏆 Saving Champion</span>
+            <span class="achievement-badge locked">ðŸŒ± Beginner Saver</span>
+            <span class="achievement-badge locked">â­ Smart Saver</span>
+            <span class="achievement-badge locked">ðŸ† Saving Champion</span>
         </div>
     </div>
 
