@@ -2515,3 +2515,18 @@ body.mm-page-transactions #dashboard > .history {
     visibility: visible !important;
 }
 
+
+/* FINAL FIX: Income & Expense page sections */
+body.mm-page-transactions #dashboard > section.transaction,
+body.mm-page-transactions #dashboard > section.history {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.mm-page-transactions #dashboard > section.history .table-container {
+    display: block !important;
+    visibility: visible !important;
+    overflow-x: auto;
+}
+
