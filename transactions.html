@@ -1,0 +1,537 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoneyMind - Income & Expenses</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="mm-feature-page mm-page-transactions">
+
+    <header>
+        <h1>MoneyMind</h1>
+        <p>Smart Personal Expense Tracker</p>
+    </header>
+
+   
+<nav class="mm-main-nav">
+    <a href="index.html">Home</a>
+    <a href="transactions.html">Income & Expenses</a>
+    <a href="budget.html">Budget</a>
+    <a href="bill-reminder.html">Bill Reminder</a>
+    <a href="reports.html">Reports</a>
+    <a href="investments.html">Investments</a>
+    <a href="learning.html">Learning</a>
+    <a href="contact.html">Contact Us</a>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+</nav>
+
+
+    <main id="dashboard">
+
+        <section class="home-hero" id="home">
+    <div class="home-content">
+        <span class="home-tag">WELCOME TO MONEY MIND</span>
+        <h2>Your Money.<br><span>Your Goals.</span><br>Your Future.</h2>
+        <p>Take control of your finances with a smarter and simpler way to track income, manage expenses and plan your savings.</p>
+        <div class="home-actions">
+            <a href="#transaction" class="home-btn">Start Tracking</a>
+            <a href="#features" class="home-btn home-btn-outline">Explore More</a>
+        </div>
+        <div class="home-trust-text">SMART PLANNING  |  BETTER SAVINGS  |  EASY TRACKING</div>
+    </div>
+
+    <div class="home-visual">
+        <div class="home-visual-top">
+            <span>MY FINANCIAL SPACE</span>
+            <span class="home-live-dot">● Active</span>
+        </div>
+        <img src="finance-illustration.svg" alt="MoneyMind Finance Illustration" class="finance-illustration">
+        <h3>Manage Money Smartly</h3>
+        <p>Your personal finance companion</p>
+        <div class="home-stat">
+            <span>&#128181; Income</span>
+            <strong>Track Money In</strong>
+        </div>
+        <div class="home-stat">
+            <span>&#128184; Expenses</span>
+            <strong>Track Money Out</strong>
+        </div>
+        <div class="home-stat">
+            <span>&#127919; Budget</span>
+            <strong>Plan Your Goals</strong>
+        </div>
+        <div class="home-visual-footer">TRACK. PLAN. GROW.</div>
+    </div>
+</section>
+
+<section class="mm-feature-directory" id="features">
+    <div class="mm-directory-heading">
+        <span>THE MONEY MIND EXPERIENCE</span>
+        <h2>Explore Your Financial Space</h2>
+        <p>Choose a feature to open its dedicated workspace.</p>
+    </div>
+
+    <div class="mm-feature-grid">
+        <a class="mm-feature-card" href="transactions.html">
+            <span class="mm-feature-icon">💳</span>
+            <h3>Income & Expense Tracking</h3>
+            <p>Add income, expenses and manage transaction history.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="budget.html">
+            <span class="mm-feature-icon">🎯</span>
+            <h3>Smart Budget Planning</h3>
+            <p>Set your monthly budget and monitor spending.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="bill-reminder.html">
+            <span class="mm-feature-icon">🔔</span>
+            <h3>Bill Reminder</h3>
+            <p>Manage bills, due dates and payment status.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="reports.html">
+            <span class="mm-feature-icon">📊</span>
+            <h3>Financial Reports</h3>
+            <p>View your income, expenses and financial progress.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="investments.html">
+            <span class="mm-feature-icon">📈</span>
+            <h3>Investment Tracker</h3>
+            <p>Record investments and monitor their progress.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="learning.html">
+            <span class="mm-feature-icon">📚</span>
+            <h3>Financial Learning</h3>
+            <p>Explore financial lessons and saving challenges.</p>
+            <strong>Open Feature →</strong>
+        </a>
+    </div>
+</section>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="dashboard-card-icon balance-icon">&#128176;</div><h3>Total Balance</h3>
+                <h2 id="balance">&#8377;0</h2>
+            </div>
+
+            <div class="card">
+                <div class="dashboard-card-icon income-icon">&#8593;</div><h3>Total Income</h3>
+                <h2 id="income">&#8377;0</h2>
+            </div>
+
+            <div class="card">
+                <div class="dashboard-card-icon expense-icon">&#8595;</div><h3>Total Expenses</h3>
+                <h2 id="expense">&#8377;0</h2>
+            </div>
+
+        </section>
+
+        <section class="reports-section" id="reports">
+    <h2>Financial Reports</h2>
+    <p class="reports-subtitle">Understand your financial performance at a glance.</p>
+
+    <div class="reports-grid">
+        <div class="report-card">
+            <span>Total Income</span>
+            <h3 id="reportIncome">&#8377;0</h3>
+            <p>Money received</p>
+        </div>
+
+        <div class="report-card">
+            <span>Total Expenses</span>
+            <h3 id="reportExpense">&#8377;0</h3>
+            <p>Money spent</p>
+        </div>
+
+        <div class="report-card">
+            <span>Net Savings</span>
+            <h3 id="reportSavings">&#8377;0</h3>
+            <p>Income minus expenses</p>
+        </div>
+
+        <div class="report-card">
+            <span>Savings Rate</span>
+            <h3 id="reportSavingsRate">0%</h3>
+            <p>Percentage of income saved</p>
+        </div>
+    </div>
+</section>
+<section class="chart-section">
+            <h2>Income vs Expense Overview</h2>
+            <div class="chart-container">
+                <canvas id="financeChart"></canvas>
+            </div>
+        </section>
+        <section class="transaction" id="transaction">
+            <h2>Add Transaction</h2>
+
+            <input type="text" id="description"
+                placeholder="Enter description">
+
+            <input type="number" id="amount"
+                placeholder="Enter amount">
+
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="category">
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Bills">Bills</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button onclick="addTransaction()">
+                Add Transaction
+            </button>
+        </section>
+
+                <section class="history" id="transaction-history">
+            <h2>Transaction History</h2>
+
+            <div class="table-container">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+        </section>
+
+
+    
+<section class="budget-section" id="budget">
+    <h2>Monthly Budget Planner</h2>
+    <p>Set your monthly spending limit and track your remaining budget.</p>
+
+    <div class="budget-box">
+        <label for="monthlyBudget">Set Monthly Budget (&#8377;)</label>
+        <input type="number" id="monthlyBudget"
+            placeholder="Enter your monthly budget" min="1">
+
+        <button type="button" onclick="saveBudget()">
+            Save Budget
+        </button>
+
+        <div class="budget-summary">
+            <div>
+                <span>Monthly Budget</span>
+                <h3 id="budgetTotal">&#8377;0</h3>
+            </div>
+            <div>
+                <span>Total Expenses</span>
+                <h3 id="budgetSpent">&#8377;0</h3>
+            </div>
+            <div>
+                <span>Remaining Budget</span>
+                <h3 id="budgetRemaining">&#8377;0</h3>
+            </div>
+        </div>
+
+        <div class="budget-progress">
+            <div id="budgetProgressBar"></div>
+        </div>
+
+        <p id="budgetMessage">Set a budget to start tracking.</p>
+    </div>
+</section>
+
+
+<section class="bill-reminder-section" id="bill-reminder">
+    <h2>Bill Reminder</h2>
+    <p>Manage your upcoming bills and payment due dates.</p>
+
+    <div class="bill-reminder-box">
+        <h3>Add New Bill</h3>
+
+        <div class="bill-form">
+            <input type="text" id="billName" placeholder="Enter bill name">
+            <input type="number" id="billAmount" placeholder="Enter bill amount (₹)" min="1" step="0.01">
+            <label for="billDueDate">Payment Due Date</label>
+            <input type="date" id="billDueDate">
+            <button type="button" onclick="addBill()">Add Bill</button>
+        </div>
+
+        <div class="bill-summary">
+            <div>
+                <span>Total Bills</span>
+                <h3 id="totalBills">0</h3>
+            </div>
+            <div>
+                <span>Pending Amount</span>
+                <h3 id="pendingBillAmount">₹0</h3>
+            </div>
+        </div>
+
+        <h3>My Bills</h3>
+        <div id="billList">
+            <p>No bills added yet.</p>
+        </div>
+    </div>
+</section>
+<section class="investment-section" id="investments">
+    <h2>Investment Tracker</h2>
+    <p>Track your investments and monitor your profit or loss.</p>
+
+    <div class="investment-form">
+        <h3>Add New Investment</h3>
+
+        <input type="text" id="investmentName"
+            placeholder="Investment name (e.g. Gold)">
+
+        <select id="investmentCategory">
+            <option value="">Select Investment Type</option>
+            <option value="Stocks">Stocks</option>
+            <option value="Mutual Funds">Mutual Funds</option>
+            <option value="Gold">Gold</option>
+        </select>
+
+        <input type="number" id="investedAmount"
+            placeholder="Invested Amount (₹)" min="0.01" step="0.01">
+
+        <input type="number" id="currentValue"
+            placeholder="Current Value (₹)" min="0" step="0.01">
+
+        <button type="button" onclick="addInvestment()">
+            Add Investment
+        </button>
+    </div>
+
+    <div class="investment-summary">
+        <div>
+            <span>Total Invested</span>
+            <h3 id="totalInvested">₹0</h3>
+        </div>
+        <div>
+            <span>Current Value</span>
+            <h3 id="totalCurrentValue">₹0</h3>
+        </div>
+        <div>
+            <span>Total Profit / Loss</span>
+            <h3 id="totalProfitLoss">₹0</h3>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Invested</th>
+                    <th>Current Value</th>
+                    <th>Profit / Loss</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="investmentList"></tbody>
+        </table>
+    </div>
+</section>
+
+
+<!-- ===== FINANCIAL LEARNING AND CHALLENGES ===== -->
+<section class="learning-section" id="financial-learning">
+
+    <h2>Financial Learning & Challenges</h2>
+    <p>Learn smart money habits and build a better financial future.</p>
+
+    <div class="learning-grid">
+
+        <div class="learning-card">
+            <h3>💡 Smart Saving Tips</h3>
+            <ul>
+                <li>Prepare a monthly budget before spending.</li>
+                <li>Save a portion of your income regularly.</li>
+                <li>Compare prices before purchasing.</li>
+                <li>Avoid unnecessary expenses.</li>
+                <li>Keep emergency savings separate.</li>
+            </ul>
+        </div>
+
+        <div class="learning-card">
+            <h3>📚 Financial Literacy</h3>
+
+            <div class="lesson-item">
+                <h4>1. Budgeting</h4>
+                <p>Budgeting means planning your income and expenses to manage money wisely.</p>
+            </div>
+
+            <div class="lesson-item">
+                <h4>2. Saving</h4>
+                <p>Saving means keeping some money aside for future needs and goals.</p>
+            </div>
+
+            <div class="lesson-item">
+                <h4>3. Investment</h4>
+                <p>Investment means putting money into assets with the possibility of future growth. Returns are not guaranteed.</p>
+            </div>
+
+            <div class="lesson-item">
+                <h4>4. Emergency Fund</h4>
+                <p>An emergency fund is money kept aside for unexpected expenses.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="challenge-card">
+        <h3>🎯 Monthly Saving Challenge</h3>
+        <p>Set a monthly saving target and track your progress.</p>
+
+        <label for="savingGoal">Your Monthly Saving Goal (₹)</label>
+        <input type="number" id="savingGoal" min="1"
+            placeholder="Enter your saving goal">
+
+        <label for="savedAmount">Amount Saved So Far (₹)</label>
+        <input type="number" id="savedAmount" min="0"
+            placeholder="Enter amount saved">
+
+        <button type="button" onclick="updateSavingChallenge()">
+            Update Progress
+        </button>
+
+        <div class="challenge-progress">
+            <div class="progress-track">
+                <div id="savingProgressBar"></div>
+            </div>
+            <p id="savingProgressText">Your progress will appear here.</p>
+        </div>
+    </div>
+
+    <div class="achievement-card">
+        <h3>🏆 Achievement Badges</h3>
+        <p>Earn badges by completing your saving goals.</p>
+
+        <div id="achievementBadges">
+            <span class="achievement-badge locked">🌱 Beginner Saver</span>
+            <span class="achievement-badge locked">⭐ Smart Saver</span>
+            <span class="achievement-badge locked">🏆 Saving Champion</span>
+        </div>
+    </div>
+
+</section>
+<!-- ===== END FINANCIAL LEARNING ===== -->
+
+</main>
+
+    <footer class="main-footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h2>MoneyMind</h2>
+            <p>Smart Personal Expense Tracker</p>
+            <p>Manage your money smartly, track your expenses and build better saving habits.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="#transaction-history" onclick="filterTransactions('income') ">Income</a>
+            <a href="#transaction-history" onclick="filterTransactions('expense') ">Expenses</a>
+            <a href="#budget">Budget</a>
+    <a href="#bill-reminder">Bill Reminder</a>
+            <a href="#reports">Reports</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Support</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Help & Support</a>
+            <a href="contact.html">Feedback</a>
+        </div>
+
+        
+
+    </div>
+
+        
+    <div class="footer-social">
+<a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#E1306C"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="white"/></svg></a>
+<a href="https://www.whatsapp.com/" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M7 18l1-3a7 7 0 1 1 3 2z" fill="white"/><path d="M10 8c-1 2 2 5 4 5l1-1 2 1c-1 2-2 2-3 2-3-1-5-4-5-5z" fill="#25D366"/></svg></a>
+<a href="mailto:darjibhoomi0711@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24"><path d="M3 19V6l9 7 9-7v13" fill="none" stroke="#EA4335" stroke-width="3"/><path d="M3 6v13" stroke="#4285F4" stroke-width="3"/><path d="M21 6v13" stroke="#34A853" stroke-width="3"/></svg></a>
+<a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.5 21v-8h3l.5-3h-3.5V8c0-1 0-2 2-2h1V3h-3c-3 0-4 2-4 5v2H7v3h2.5v8z" fill="white"/></svg></a>
+<a href="https://telegram.org/" target="_blank" aria-label="Telegram"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26A5E4"/><path d="M5 11l14-6-3 14-4-4-2 2v-4z" fill="white"/></svg></a>
+<a href="https://www.youtube.com/" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0033"/><path d="M10 8l6 4-6 4z" fill="white"/></svg></a>
+<a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M5 9h3v10H5zm1.5-4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4M11 9h3v1.5c1-2 6-2.5 6 3V19h-3v-5c0-3-3-2.5-3 0v5h-3z" fill="white"/></svg></a>
+</div>
+<div class="footer-bottom">
+        <p>&copy; 2026 MoneyMind | All Rights Reserved.</p>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+<script src="bill-reminder.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
