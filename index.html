@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 
 <body class="mm-home-page">
@@ -51,7 +52,7 @@
             <span>MY FINANCIAL SPACE</span>
             <span class="home-live-dot">● Active</span>
         </div>
-        <img src="finance-illustration.svg" alt="MoneyMind Finance Illustration" class="finance-illustration">
+        <div class="home-character-stage"><model-viewer src="assets/money-mind-girl.glb" alt="3D animated woman character for MoneyMind" autoplay animation-name="Idle" animation-crossfade-duration="500" camera-orbit="0deg 75deg 2.8m" camera-target="0m 0.85m 0m" field-of-view="30deg" shadow-intensity="0.7" exposure="1" interaction-prompt="none" disable-zoom></model-viewer></div>
         <h3>Manage Money Smartly</h3>
         <p>Your personal finance companion</p>
         <div class="home-stat">
@@ -66,6 +67,7 @@
             <span>&#127919; Budget</span>
             <strong>Plan Your Goals</strong>
         </div>
+        <p class="mm-model-credit">3D character: Woman in Summer Dress by <a href="https://vinish.dev/free-3d-models/casual-people" target="_blank" rel="noopener noreferrer">vinish.dev</a> · CC BY 4.0</p>
         <div class="home-visual-footer">TRACK. PLAN. GROW.</div>
     </div>
 </section>
