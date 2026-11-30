@@ -1,0 +1,80 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#E7F0E4"/>
+  <stop offset="1" stop-color="#F7F5EF"/>
+ </linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#477A55"/>
+  <stop offset="1" stop-color="#174B35"/>
+ </linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#593B30"/>
+  <stop offset="1" stop-color="#2E211E"/>
+ </linearGradient>
+</defs>
+
+<circle cx="300" cy="215" r="190" fill="url(#bg)"/>
+<circle cx="455" cy="90" r="28" fill="#D6AD62" opacity=".45"/>
+<circle cx="112" cy="135" r="17" fill="#477A55" opacity=".2"/>
+<path d="M80 350 Q300 315 520 350 L520 405 L80 405Z" fill="#D9E5CE"/>
+
+<!-- plant -->
+<path d="M92 330 L92 270 M92 292 Q57 270 65 245 Q95 250 92 292 M92 285 Q125 250 135 265 Q126 290 92 302" fill="#477A55"/>
+<path d="M72 330 L112 330 L106 365 L78 365Z" fill="#D6AD62"/>
+<path d="M78 365 L106 365" stroke="#B68A42" stroke-width="4"/>
+
+<!-- chair -->
+<path d="M205 210 Q185 190 170 230 L165 345 L245 345 L245 245Z" fill="#D6AD62" opacity=".8"/>
+
+<!-- hair behind -->
+<path d="M220 105 Q205 45 285 40 Q385 30 394 130 L385 235 Q365 270 235 245 L205 180Z" fill="url(#hair)"/>
+
+<!-- neck -->
+<path d="M285 190 L282 235 L330 245 L334 190Z" fill="#D99D78"/>
+
+<!-- face -->
+<ellipse cx="305" cy="145" rx="73" ry="88" fill="#E9B594"/>
+<path d="M232 139 Q218 65 290 57 Q368 47 380 125 Q355 100 337 91 Q300 124 240 119Z" fill="url(#hair)"/>
+<path d="M236 124 Q225 170 245 206 Q211 193 215 145Z" fill="#593B30"/>
+<path d="M365 112 Q395 165 363 211 Q385 180 380 130Z" fill="#593B30"/>
+
+<!-- face details -->
+<path d="M267 145 Q280 137 291 145 M321 145 Q335 137 346 145" fill="none" stroke="#593B30" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="281" cy="157" rx="4" ry="6" fill="#2E211E"/>
+<ellipse cx="334" cy="157" rx="4" ry="6" fill="#2E211E"/>
+<path d="M299 174 Q307 181 315 174" fill="none" stroke="#A95F55" stroke-width="3" stroke-linecap="round"/>
+<path d="M290 191 Q307 202 324 190" fill="none" stroke="#A95F55" stroke-width="3" stroke-linecap="round"/>
+<circle cx="260" cy="177" r="10" fill="#E88F83" opacity=".25"/>
+<circle cx="350" cy="177" r="10" fill="#E88F83" opacity=".25"/>
+
+<!-- body -->
+<path d="M240 225 Q270 205 295 220 Q330 205 360 230 L405 330 L205 330Z" fill="url(#shirt)"/>
+<path d="M286 220 L306 252 L328 220" fill="#F7F5EF"/>
+<path d="M294 245 L307 262 L319 245" fill="#D6AD62"/>
+
+<!-- arms -->
+<path d="M235 245 Q205 265 220 305 L270 322 L285 300 L255 282Z" fill="#E9B594"/>
+<path d="M355 245 Q390 260 375 300 L345 320 L328 299 L350 280Z" fill="#E9B594"/>
+
+<!-- desk -->
+<path d="M130 325 L470 325 L490 345 L110 345Z" fill="#D6AD62"/>
+<path d="M145 345 L155 405 M455 345 L445 405" stroke="#A77C3B" stroke-width="9" stroke-linecap="round"/>
+
+<!-- laptop -->
+<path d="M250 270 Q250 260 262 260 L355 260 Q365 260 365 272 L365 323 L250 323Z" fill="#477A55"/>
+<path d="M260 270 L355 270 L355 313 L260 313Z" fill="#EAF1E5"/>
+<path d="M245 323 L370 323 L385 335 L230 335Z" fill="#174B35"/>
+<circle cx="307" cy="292" r="8" fill="#D6AD62"/>
+<path d="M292 306 Q307 297 322 306" fill="none" stroke="#477A55" stroke-width="3" stroke-linecap="round"/>
+
+<!-- hands on laptop -->
+<ellipse cx="270" cy="320" rx="16" ry="7" fill="#E9B594"/>
+<ellipse cx="345" cy="320" rx="16" ry="7" fill="#E9B594"/>
+
+<!-- decorative finance symbols -->
+<circle cx="440" cy="160" r="28" fill="#fff" opacity=".85"/>
+<text x="440" y="171" text-anchor="middle" font-size="30" font-family="Arial" font-weight="bold" fill="#477A55">₹</text>
+<circle cx="155" cy="195" r="22" fill="#fff" opacity=".8"/>
+<path d="M145 201 L153 192 L160 197 L169 184" fill="none" stroke="#477A55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

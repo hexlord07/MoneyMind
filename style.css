@@ -2530,3 +2530,20 @@ body.mm-page-transactions #dashboard > section.history .table-container {
     overflow-x: auto;
 }
 
+
+/* MONEY MIND CARTOON GIRL HERO */
+body.mm-home-page .home-visual .finance-illustration {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 225px;
+    object-fit: contain;
+    margin: 8px auto 14px;
+}
+
+@media (max-width: 650px) {
+    body.mm-home-page .home-visual .finance-illustration {
+        max-width: 290px;
+        height: 205px;
+    }
+}
