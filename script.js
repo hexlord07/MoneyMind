@@ -1,4 +1,4 @@
-﻿let income = 0;
+let income = 0;
 let expense = 0;
 let transactions = [];
 let financeChart;
@@ -34,9 +34,13 @@ function updateDashboard() {
         }
     });
 
-    document.getElementById("income").innerText = rupee + income;
-    document.getElementById("expense").innerText = rupee + expense;
-    document.getElementById("balance").innerText = rupee + (income - expense);
+    const incomeElement = document.getElementById("income");
+    const expenseElement = document.getElementById("expense");
+    const balanceElement = document.getElementById("balance");
+
+    if (incomeElement) incomeElement.innerText = rupee + income;
+    if (expenseElement) expenseElement.innerText = rupee + expense;
+    if (balanceElement) balanceElement.innerText = rupee + (income - expense);
 
     renderTransactions();
     updateFinanceChart();
@@ -51,6 +55,7 @@ function filterTransactions(type) {
 }
 function renderTransactions() {
     const list = document.getElementById("transactionList");
+    if (!list) return;
     list.innerHTML = "";
 
     transactions.forEach(function(transaction, index) {
@@ -288,6 +293,18 @@ function saveBudget() {
 }
 
 function updateBudget() {
+    const requiredBudgetElements = [
+        "budgetTotal",
+        "budgetSpent",
+        "budgetRemaining",
+        "budgetProgressBar",
+        "budgetMessage",
+        "monthlyBudget"
+    ];
+
+    if (requiredBudgetElements.some(function(id) {
+        return !document.getElementById(id);
+    })) return;
     const budget = Number(localStorage.getItem(BUDGET_KEY)) || 0;
 
     const spent = transactions.reduce(function(total, transaction) {
@@ -343,10 +360,15 @@ function updateReports() {
         ? (savings / totalIncome) * 100
         : 0;
 
-    document.getElementById("reportIncome").textContent = rupee + totalIncome;
-    document.getElementById("reportExpense").textContent = rupee + totalExpense;
-    document.getElementById("reportSavings").textContent = rupee + savings;
-    document.getElementById("reportSavingsRate").textContent = savingsRate.toFixed(1) + "%";
+    const reportIncome = document.getElementById("reportIncome");
+    const reportExpense = document.getElementById("reportExpense");
+    const reportSavings = document.getElementById("reportSavings");
+    const reportSavingsRate = document.getElementById("reportSavingsRate");
+
+    if (reportIncome) reportIncome.textContent = rupee + totalIncome;
+    if (reportExpense) reportExpense.textContent = rupee + totalExpense;
+    if (reportSavings) reportSavings.textContent = rupee + savings;
+    if (reportSavingsRate) reportSavingsRate.textContent = savingsRate.toFixed(1) + "%";
 }
 
 // ===== END FINANCIAL REPORTS =====
@@ -472,20 +494,28 @@ function renderInvestments() {
 
     const totalProfitLoss = totalCurrent - totalInvested;
 
-    document.getElementById("totalInvested").textContent =
-        rupee + totalInvested.toLocaleString("en-IN");
-
-    document.getElementById("totalCurrentValue").textContent =
-        rupee + totalCurrent.toLocaleString("en-IN");
-
+    const investedElement = document.getElementById("totalInvested");
+    const currentValueElement = document.getElementById("totalCurrentValue");
     const profitElement = document.getElementById("totalProfitLoss");
 
-    profitElement.textContent =
-        (totalProfitLoss >= 0 ? "+" : "") +
-        rupee + totalProfitLoss.toLocaleString("en-IN");
+    if (investedElement) {
+        investedElement.textContent =
+            rupee + totalInvested.toLocaleString("en-IN");
+    }
 
-    profitElement.style.color =
-        totalProfitLoss >= 0 ? "green" : "red";
+    if (currentValueElement) {
+        currentValueElement.textContent =
+            rupee + totalCurrent.toLocaleString("en-IN");
+    }
+
+    if (profitElement) {
+        profitElement.textContent =
+            (totalProfitLoss >= 0 ? "+" : "") +
+            rupee + totalProfitLoss.toLocaleString("en-IN");
+
+        profitElement.style.color =
+            totalProfitLoss >= 0 ? "green" : "red";
+    }
 }
 
 // Load saved investment records
@@ -607,7 +637,3 @@ function renderAchievementBadges(percentage) {
 renderSavingChallenge();
 
 // ===== END MONEY MIND SAVING CHALLENGE =====
-
-
-
-
