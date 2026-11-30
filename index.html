@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
-<body>
+<body class="mm-home-page">
 
     <header>
         <h1>MoneyMind</h1>
@@ -19,18 +19,16 @@
     </header>
 
    
-<nav>
-    <a href="#dashboard" onclick="filterTransactions('all')">Home</a>
-    <a href="#transaction-history" onclick="filterTransactions('income') ">Income</a>
-    <a href="#transaction-history" onclick="filterTransactions('expense') ">Expenses</a>
-    <a href="#budget">Budget</a>
-    <a href="#bill-reminder">Bill Reminder</a>
-    <a href="#reports">Reports</a>
-
+<nav class="mm-main-nav">
+    <a href="index.html">Home</a>
+    <a href="transactions.html">Income & Expenses</a>
+    <a href="budget.html">Budget</a>
+    <a href="bill-reminder.html">Bill Reminder</a>
+    <a href="reports.html">Reports</a>
+    <a href="investments.html">Investments</a>
+    <a href="learning.html">Learning</a>
     <a href="contact.html">Contact Us</a>
-    <button id="logoutBtn" onclick="logout()">
-        Logout
-    </button>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
 </nav>
 
 
@@ -42,7 +40,7 @@
         <h2>Your Money.<br><span>Your Goals.</span><br>Your Future.</h2>
         <p>Take control of your finances with a smarter and simpler way to track income, manage expenses and plan your savings.</p>
         <div class="home-actions">
-            <a href="#transaction" class="home-btn">Start Tracking</a>
+            <a href="transactions.html" class="home-btn">Start Tracking</a>
             <a href="#features" class="home-btn home-btn-outline">Explore More</a>
         </div>
         <div class="home-trust-text">SMART PLANNING  |  BETTER SAVINGS  |  EASY TRACKING</div>
@@ -72,32 +70,55 @@
     </div>
 </section>
 
-<section class="home-features" id="features">
-    <span class="home-section-tag">OUR FEATURES</span>
-    <h2>Everything You Need to Manage Money</h2>
-    <p class="features-subtitle">Simple tools to make your financial journey easier.</p>
+<section class="mm-feature-directory" id="features">
+    <div class="mm-directory-heading">
+        <span>THE MONEY MIND EXPERIENCE</span>
+        <h2>Explore Your Financial Space</h2>
+        <p>Choose a feature to open its dedicated workspace.</p>
+    </div>
 
-    <div                                        class="home-feature-grid">
-        <div class="home-feature-card">
-            <div>&#128176;</div>
-            <h3>Income Tracking</h3>
-            <p>Record your income and monitor the money you receive.</p>
-        </div>
-        <div class="home-feature-card">
-            <div>&#128184;</div>
-            <h3>Expense Management</h3>
-            <p>Keep track of daily expenses and spending categories.</p>
-        </div>
-        <div class="home-feature-card">
-            <div>&#128202;</div>
+    <div class="mm-feature-grid">
+        <a class="mm-feature-card" href="transactions.html">
+            <span class="mm-feature-icon">💳</span>
+            <h3>Income & Expense Tracking</h3>
+            <p>Add income, expenses and manage transaction history.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="budget.html">
+            <span class="mm-feature-icon">🎯</span>
+            <h3>Smart Budget Planning</h3>
+            <p>Set your monthly budget and monitor spending.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="bill-reminder.html">
+            <span class="mm-feature-icon">🔔</span>
+            <h3>Bill Reminder</h3>
+            <p>Manage bills, due dates and payment status.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="reports.html">
+            <span class="mm-feature-icon">📊</span>
             <h3>Financial Reports</h3>
-            <p>Understand your income, expenses and savings.</p>
-        </div>
-        <div class="home-feature-card">
-            <div>&#127919;</div>
-            <h3>Budget Planning</h3>
-            <p>Set a budget and monitor your spending progress.</p>
-        </div>
+            <p>View your income, expenses and financial progress.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="investments.html">
+            <span class="mm-feature-icon">📈</span>
+            <h3>Investment Tracker</h3>
+            <p>Record investments and monitor their progress.</p>
+            <strong>Open Feature →</strong>
+        </a>
+
+        <a class="mm-feature-card" href="learning.html">
+            <span class="mm-feature-icon">📚</span>
+            <h3>Financial Learning</h3>
+            <p>Explore financial lessons and saving challenges.</p>
+            <strong>Open Feature →</strong>
+        </a>
     </div>
 </section>
 
@@ -470,9 +491,13 @@
 </footer>
 
     <script src="script.js"></script>
-
+<script src="bill-reminder.js"></script>
 </body>
 </html>
+
+
+
+
 
 
 
