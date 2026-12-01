@@ -2547,3 +2547,183 @@ body.mm-home-page .home-visual .finance-illustration {
         height: 205px;
     }
 }
+
+/* ===== MONEY MIND HOMEPAGE SIZE IMPROVEMENT ===== */
+
+body.mm-home-page main#dashboard {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+body.mm-home-page .home-hero {
+    width: calc(100% - 48px);
+    max-width: 1500px;
+    min-height: 680px;
+    margin: 0 auto;
+    padding: 65px 5%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 45px;
+    box-sizing: border-box;
+}
+
+body.mm-home-page .home-content {
+    width: 100%;
+    max-width: 680px;
+}
+
+body.mm-home-page .home-content h2 {
+    font-size: clamp(42px, 4.5vw, 66px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+body.mm-home-page .home-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 620px;
+}
+
+body.mm-home-page .home-actions {
+    margin-top: 30px;
+    gap: 18px;
+}
+
+body.mm-home-page .home-btn {
+    min-height: 56px;
+    padding: 16px 30px;
+    font-size: 17px;
+}
+
+body.mm-home-page .home-visual {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.mm-home-page .finance-illustration {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+}
+
+body.mm-home-page .home-feature-grid {
+    width: 100%;
+    max-width: 1450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 768px) {
+    body.mm-home-page .home-hero {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 22px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    body.mm-home-page .home-content h2 {
+        font-size: 39px;
+    }
+
+    body.mm-home-page .home-content p {
+        font-size: 16px;
+    }
+
+    body.mm-home-page .finance-illustration {
+        max-width: 100%;
+    }
+}
+
+/* ===== END HOMEPAGE SIZE IMPROVEMENT ===== */
+
+
+/* ===== FINAL FULL WIDTH HOMEPAGE FIX ===== */
+
+body.mm-home-page #dashboard > .home-hero {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1700px !important;
+    min-height: 690px !important;
+    margin: 15px auto 45px !important;
+    padding: 65px 6% !important;
+    gap: 55px !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page #dashboard > .mm-feature-directory {
+    display: block !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1700px !important;
+    margin: 45px auto !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-content {
+    width: 100% !important;
+    max-width: 750px !important;
+}
+
+body.mm-home-page .home-content h1,
+body.mm-home-page .home-content h2 {
+    font-size: clamp(46px, 5vw, 72px) !important;
+    line-height: 1.15 !important;
+}
+
+body.mm-home-page .home-content p {
+    max-width: 700px !important;
+    font-size: 19px !important;
+    line-height: 1.9 !important;
+}
+
+body.mm-home-page .home-visual {
+    width: 100% !important;
+    min-height: 480px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+body.mm-home-page .home-visual .finance-illustration {
+    width: 100% !important;
+    max-width: 600px !important;
+    height: 450px !important;
+    object-fit: contain !important;
+}
+
+body.mm-home-page .mm-feature-grid {
+    width: 100% !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+}
+
+@media(max-width: 768px) {
+    body.mm-home-page #dashboard > .home-hero {
+        grid-template-columns: 1fr !important;
+        width: calc(100% - 20px) !important;
+        padding: 35px 22px !important;
+        gap: 20px !important;
+    }
+
+    body.mm-home-page .home-visual {
+        min-height: 300px !important;
+    }
+
+    body.mm-home-page .home-visual .finance-illustration {
+        height: 300px !important;
+    }
+
+    body.mm-home-page .mm-feature-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ===== END FINAL HOMEPAGE FIX ===== */
+
