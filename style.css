@@ -3008,3 +3008,126 @@ body.mm-home-page .mm-feature-directory {
 
 
 
+
+/* ===== MONEY MIND HERO FINAL STRUCTURE REPAIR ===== */
+
+body.mm-home-page #dashboard > .home-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr) !important;
+    align-items: center !important;
+    gap: 45px !important;
+    overflow: hidden !important;
+}
+
+body.mm-home-page .home-content {
+    min-width: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+body.mm-home-page .home-visual {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 25px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-visual > * {
+    position: relative !important;
+    z-index: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+body.mm-home-page .home-visual-top {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+body.mm-home-page .home-visual .finance-illustration {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    height: 185px !important;
+    max-height: 185px !important;
+    margin: 5px auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+body.mm-home-page .home-visual h3,
+body.mm-home-page .home-visual > p {
+    width: 100% !important;
+    margin: 3px 0 !important;
+    text-align: center !important;
+}
+
+body.mm-home-page .home-visual .home-stat {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 55px !important;
+    padding: 12px 16px !important;
+    gap: 10px !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-visual .home-stat span,
+body.mm-home-page .home-visual .home-stat strong {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+body.mm-home-page .home-visual-footer {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+@media(max-width: 850px) {
+    body.mm-home-page #dashboard > .home-hero {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 30px !important;
+    }
+
+    body.mm-home-page .home-visual {
+        width: 100% !important;
+        max-width: 520px !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media(max-width: 480px) {
+    body.mm-home-page .home-visual {
+        padding: 16px !important;
+    }
+
+    body.mm-home-page .home-visual .home-stat {
+        min-height: 52px !important;
+        padding: 10px !important;
+    }
+
+    body.mm-home-page .home-visual .finance-illustration {
+        height: 165px !important;
+        max-height: 165px !important;
+    }
+}
+
+/* ===== END HERO STRUCTURE REPAIR ===== */
+
