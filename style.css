@@ -1,4 +1,4 @@
-
+﻿
 * {
     margin: 0;
     padding: 0;
@@ -2726,4 +2726,285 @@ body.mm-home-page .mm-feature-grid {
 }
 
 /* ===== END FINAL HOMEPAGE FIX ===== */
+
+
+/* ===== RESTORE ORIGINAL MONEY MIND GREEN HERO DESIGN ===== */
+
+body.mm-home-page #dashboard > .home-hero {
+    display: grid !important;
+    grid-template-columns: 1.15fr 0.85fr !important;
+    width: calc(100% - 40px) !important;
+    max-width: 1500px !important;
+    min-height: 700px !important;
+    margin: 12px auto 45px !important;
+    padding: 65px 5% !important;
+    gap: 65px !important;
+    align-items: center !important;
+    background: linear-gradient(115deg, #07583D 0%, #087D49 55%, #16A65B 100%) !important;
+    border: none !important;
+    border-radius: 25px !important;
+    box-shadow: 0 15px 40px rgba(23,75,53,.16) !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-content {
+    width: 100% !important;
+    max-width: 750px !important;
+    color: white !important;
+}
+
+body.mm-home-page .home-tag {
+    display: inline-block !important;
+    padding: 12px 22px !important;
+    background: #D9FBE8 !important;
+    color: #175B3D !important;
+    border-radius: 30px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+}
+
+body.mm-home-page .home-content h1,
+body.mm-home-page .home-content h2 {
+    color: white !important;
+    font-size: clamp(45px, 4.5vw, 65px) !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    margin: 25px 0 !important;
+}
+
+body.mm-home-page .home-content p {
+    color: #E4F5E9 !important;
+    font-size: 18px !important;
+    line-height: 1.8 !important;
+    max-width: 650px !important;
+}
+
+body.mm-home-page .home-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 18px !important;
+    margin-top: 32px !important;
+}
+
+body.mm-home-page .home-btn {
+    min-height: 55px !important;
+    padding: 15px 28px !important;
+    font-size: 17px !important;
+    border-radius: 12px !important;
+}
+
+body.mm-home-page .home-visual {
+    width: 100% !important;
+    min-height: 550px !important;
+    padding: 30px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border-radius: 24px !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,.12) !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-visual .finance-illustration {
+    width: 100% !important;
+    max-width: 430px !important;
+    height: 290px !important;
+    object-fit: contain !important;
+}
+
+body.mm-home-page .home-visual h3 {
+    color: #174B35 !important;
+    font-size: 22px !important;
+    text-align: center !important;
+}
+
+body.mm-home-page .home-visual p {
+    color: #68746B !important;
+    text-align: center !important;
+}
+
+body.mm-home-page .mm-feature-directory {
+    max-width: 1500px !important;
+    width: calc(100% - 40px) !important;
+}
+
+@media(max-width: 768px) {
+    body.mm-home-page #dashboard > .home-hero {
+        grid-template-columns: 1fr !important;
+        width: calc(100% - 20px) !important;
+        padding: 35px 22px !important;
+        gap: 30px !important;
+    }
+
+    body.mm-home-page .home-content h1,
+    body.mm-home-page .home-content h2 {
+        font-size: 40px !important;
+    }
+
+    body.mm-home-page .home-visual {
+        min-height: 400px !important;
+    }
+}
+
+/* ===== END ORIGINAL GREEN HERO RESTORE ===== */
+
+
+/* ===== MONEY MIND FINAL HERO CARD FIX ===== */
+
+body.mm-home-page #dashboard > .home-hero {
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr !important;
+    align-items: center !important;
+    gap: 55px !important;
+    width: calc(100% - 50px) !important;
+    max-width: 1550px !important;
+    min-height: 680px !important;
+    padding: 55px 6% !important;
+    margin: 20px auto 50px !important;
+    border-radius: 26px !important;
+    box-sizing: border-box !important;
+}
+
+body.mm-home-page .home-content {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+body.mm-home-page .home-content h1,
+body.mm-home-page .home-content h2 {
+    font-size: clamp(42px, 4.2vw, 64px) !important;
+    line-height: 1.17 !important;
+}
+
+body.mm-home-page .home-visual {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: auto auto auto auto auto !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 28px !important;
+    background: #F7F5EF !important;
+    border-radius: 24px !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,.16) !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+}
+
+body.mm-home-page .home-visual-top {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding-bottom: 15px !important;
+    border-bottom: 1px solid #D9E5CE !important;
+    color: #174B35 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+}
+
+body.mm-home-page .home-visual .finance-illustration {
+    grid-column: 1 / -1 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    height: 210px !important;
+    margin: 5px auto !important;
+    object-fit: contain !important;
+}
+
+body.mm-home-page .home-visual h3 {
+    grid-column: 1 / -1 !important;
+    margin: 5px 0 0 !important;
+    color: #174B35 !important;
+    font-size: 22px !important;
+    text-align: center !important;
+}
+
+body.mm-home-page .home-visual > p {
+    grid-column: 1 / -1 !important;
+    margin: 0 0 8px !important;
+    color: #68746B !important;
+    text-align: center !important;
+    font-size: 14px !important;
+}
+
+body.mm-home-page .home-visual .home-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    min-height: 85px !important;
+    padding: 12px 5px !important;
+    background: #E8EEDF !important;
+    border: 1px solid #D9E5CE !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+body.mm-home-page .home-visual .home-stat span {
+    color: #174B35 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+body.mm-home-page .home-visual .home-stat strong {
+    color: #477A55 !important;
+    font-size: 11px !important;
+}
+
+body.mm-home-page .home-visual-footer {
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+    padding-top: 12px !important;
+    color: #477A55 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+}
+
+body.mm-home-page .mm-feature-directory {
+    width: calc(100% - 50px) !important;
+    max-width: 1550px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+@media(max-width: 850px) {
+    body.mm-home-page #dashboard > .home-hero {
+        grid-template-columns: 1fr !important;
+        width: calc(100% - 24px) !important;
+        padding: 35px 22px !important;
+        gap: 30px !important;
+    }
+
+    body.mm-home-page .home-visual {
+        padding: 20px !important;
+    }
+}
+
+@media(max-width: 480px) {
+    body.mm-home-page .home-visual {
+        gap: 8px !important;
+        padding: 15px !important;
+    }
+
+    body.mm-home-page .home-visual .home-stat {
+        min-height: 75px !important;
+    }
+}
+
+/* ===== END FINAL HERO CARD FIX ===== */
+
+
+
+
 
